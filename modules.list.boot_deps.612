@@ -1,0 +1,16 @@
+# dependencies of the first/second stage modules (packaged, loaded by modprobe)
+coresight-qmi.ko
+cpu_phys_log_map.ko
+crm-v2.ko
+deferred-free-helper.ko
+eom_driver.ko
+icc-clk.ko
+mem_buf_msgq.ko
+panel_event_notifier.ko
+pcie-pdc.ko
+qcom_scmi_client.ko
+qcom_sdei.ko
+qcom_va_minidump.ko
+qpace_drv.ko
+qseecom_proxy.ko
+wcd_usbss_i2c.ko

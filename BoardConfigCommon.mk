@@ -73,6 +73,17 @@ BOARD_KERNEL_BASE        := 0x00000000
 BOARD_KERNEL_PAGESIZE    := 4096
 BOARD_KERNEL_IMAGE_NAME := Image
 
+# NEO_KERNEL_612 := true selects the Linux 6.12 kernel platform (kleaf, kernel/platform/kernel-6.12,
+# target //vendor/xiaomi/sm8450:waipio_perf_dist). The 6.6 kernel (kernel/xiaomi/sm8450) stays the default.
+ifeq ($(NEO_KERNEL_612),true)
+TARGET_KERNEL_VERSION := 6.12
+TARGET_KERNEL_SOURCE := vendor/xiaomi/sm8450
+TARGET_KERNEL_PLATFORM_TARGET := waipio_perf
+TARGET_KERNEL_UNSAFE_DDK_HEADERS := true
+ifeq ($(NEO_KERNEL_PROFILE),debug)
+TARGET_KERNEL_BAZEL_FLAGS += --//common:neo_debug
+endif
+else
 TARGET_KERNEL_ADDITIONAL_FLAGS := TARGET_PRODUCT=$(PRODUCT_DEVICE)
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8450
 TARGET_KERNEL_CONFIG := \
@@ -81,6 +92,7 @@ TARGET_KERNEL_CONFIG := \
     vendor/xiaomi_GKI.config \
     vendor/$(PRODUCT_DEVICE)_GKI.config \
     vendor/debugfs.config
+endif
 
 BOARD_BOOT_HEADER_VERSION := 4
 BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
@@ -97,6 +109,25 @@ BOARD_BOOTCONFIG := \
     androidboot.usbcontroller=a600000.dwc3
 
 # Kernel modules
+ifeq ($(NEO_KERNEL_612),true)
+# 6.12: names of the 6.6 lists mapped to the 6.12 modules (*_waipio clocks -> *-sm8450, leds-qcom-lpg,
+# qcom-pbs, qcom-spmi-adc-tm5, ...). The platform build does not collect dependencies, so the
+# modules the boot lists need are packaged too (modules.list.boot_deps.612).
+first_stage_modules := $(strip $(shell cat $(COMMON_PATH)/modules.list.first_stage.612))
+second_stage_modules := $(strip $(shell cat $(COMMON_PATH)/modules.list.second_stage.612))
+vendor_dlkm_exclusive_modules := $(strip $(shell cat $(COMMON_PATH)/modules.list.vendor_dlkm.612))
+boot_dep_modules := $(strip $(shell grep -v '^\#' $(COMMON_PATH)/modules.list.boot_deps.612))
+
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD += $(first_stage_modules)
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD += $(first_stage_modules) $(second_stage_modules)
+BOARD_VENDOR_KERNEL_MODULES_LOAD += $(second_stage_modules) $(vendor_dlkm_exclusive_modules)
+
+BOOT_KERNEL_MODULES += $(first_stage_modules) $(second_stage_modules) $(boot_dep_modules)
+
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(COMMON_PATH)/modules.blocklist.612
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
+# techpacks (display, GPU, audio, camera, video, EVA, data, Wi-Fi, ...) are built by kleaf
+else
 first_stage_modules := $(strip $(shell cat $(TARGET_KERNEL_SOURCE)/modules.list.msm.waipio))
 second_stage_modules := $(strip $(shell cat $(COMMON_PATH)/modules.list.second_stage))
 vendor_dlkm_exclusive_modules := $(strip $(shell cat $(COMMON_PATH)/modules.list.vendor_dlkm))
@@ -130,6 +161,7 @@ TARGET_KERNEL_EXT_MODULES := \
 	qcom/opensource/video-driver \
 	qcom/opensource/wlan/qcacld-3.0/.qca6490 \
 	qcom/opensource/wlan/qcacld-3.0/.qca6750
+endif
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true

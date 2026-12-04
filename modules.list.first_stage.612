@@ -72,7 +72,6 @@ secure_buffer.ko
 smem.ko
 socinfo.ko
 stub-regulator.ko
-tmecom-intf_dlkm.ko
 ufshcd-crypto-qti.ko
 ufs-qcom.ko
 arm_smmu.ko
@@ -82,3 +81,4 @@ msm_qmp.ko
 qcom_cpucp.ko
 bcl_pmic5.ko
 qcom-rng.ko
+qrng_dlkm.ko

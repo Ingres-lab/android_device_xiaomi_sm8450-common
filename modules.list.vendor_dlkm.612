@@ -39,3 +39,5 @@ rmnet_core.ko
 msm-eva.ko
 msm_video.ko
 qca_cld3_qca6490.ko
+fpc1540.ko
+goodix_tee.ko

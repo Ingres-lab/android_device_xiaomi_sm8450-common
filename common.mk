@@ -411,6 +411,10 @@ PRODUCT_PACKAGES += \
     telephony-ext \
     xiaomi-telephony-stub
 
+# Wi-Fi calling: policy rule for modem traffic on r_rmnet_data0 (6.6 kernel)
+PRODUCT_PACKAGES += \
+    neo-iwlan-route
+
 PRODUCT_PACKAGES += \
     qcrilNrDb_vendor
 

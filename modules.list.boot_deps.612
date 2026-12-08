@@ -12,4 +12,6 @@ qcom_sdei.ko
 qcom_va_minidump.ko
 qpace_drv.ko
 qseecom_proxy.ko
+tmecom-intf.ko
 wcd_usbss_i2c.ko
+xiaomi_touch.ko

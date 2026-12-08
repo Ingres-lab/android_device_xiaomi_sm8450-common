@@ -80,6 +80,8 @@ TARGET_KERNEL_VERSION := 6.12
 TARGET_KERNEL_SOURCE := vendor/xiaomi/sm8450
 TARGET_KERNEL_PLATFORM_TARGET := waipio_perf
 TARGET_KERNEL_UNSAFE_DDK_HEADERS := true
+# This port packages every module in vendor_dlkm; its system module list is empty.
+TARGET_KERNEL_MIXED_MODE := false
 ifeq ($(NEO_KERNEL_PROFILE),debug)
 TARGET_KERNEL_BAZEL_FLAGS += --//common:neo_debug
 endif

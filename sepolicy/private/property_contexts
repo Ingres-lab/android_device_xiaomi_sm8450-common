@@ -5,4 +5,5 @@ persist.sys.neo.pif. u:object_r:system_neo_spoof_prop:s0
 persist.sys.neo.pixel. u:object_r:system_neo_spoof_prop:s0
 sys.neo.led. u:object_r:system_neo_prop:s0
 sys.neo.game. u:object_r:system_neo_prop:s0
+sys.neo.cpu_hotplug u:object_r:system_neo_prop:s0 exact enum on1 off1 on2 off2 on3 off3 on4 off4 on5 off5 on6 off6 on7 off7
 sys.neo.trigger. u:object_r:system_neo_trigger_prop:s0

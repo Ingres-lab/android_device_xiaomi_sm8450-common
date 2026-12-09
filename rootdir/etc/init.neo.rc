@@ -67,3 +67,46 @@ on property:sys.neo.game.boost=1 && property:persist.sys.neo.game.floor=*
 
 on property:sys.neo.game.boost=0
     write /dev/cpuctl/top-app/cpu.uclamp.min 0
+
+# NeoParts CPU hotplug. Only CPUs 1-7 have actions, and the request is volatile.
+on property:sys.neo.cpu_hotplug=on1 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu1/online 1
+
+on property:sys.neo.cpu_hotplug=off1 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu1/online 0
+
+on property:sys.neo.cpu_hotplug=on2 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu2/online 1
+
+on property:sys.neo.cpu_hotplug=off2 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu2/online 0
+
+on property:sys.neo.cpu_hotplug=on3 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu3/online 1
+
+on property:sys.neo.cpu_hotplug=off3 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu3/online 0
+
+on property:sys.neo.cpu_hotplug=on4 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu4/online 1
+
+on property:sys.neo.cpu_hotplug=off4 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu4/online 0
+
+on property:sys.neo.cpu_hotplug=on5 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu5/online 1
+
+on property:sys.neo.cpu_hotplug=off5 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu5/online 0
+
+on property:sys.neo.cpu_hotplug=on6 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu6/online 1
+
+on property:sys.neo.cpu_hotplug=off6 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu6/online 0
+
+on property:sys.neo.cpu_hotplug=on7 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu7/online 1
+
+on property:sys.neo.cpu_hotplug=off7 && property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu7/online 0

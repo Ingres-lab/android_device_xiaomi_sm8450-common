@@ -1,0 +1,9 @@
+# Keeps the "iif r_rmnet_data0 lookup <wlan0 table>" policy rule that Wi-Fi
+# calling needs (device/xiaomi/sm8450-common/iwlan-route).
+type neo_iwlan_route, domain;
+type neo_iwlan_route_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(neo_iwlan_route)
+
+allow neo_iwlan_route self:capability net_admin;
+allow neo_iwlan_route self:netlink_route_socket { create_socket_perms_no_ioctl nlmsg_read nlmsg_write };

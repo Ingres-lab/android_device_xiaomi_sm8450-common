@@ -1,0 +1,12 @@
+#
+# SPDX-FileCopyrightText: Neo
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Wi-Fi calling: route packets the modem sends up r_rmnet_data0 into wlan0's
+# routing table (see iwlan_route.c).
+service vendor.neo-iwlan-route /vendor/bin/neo-iwlan-route
+    class main
+    user root
+    group root
+    capabilities NET_ADMIN

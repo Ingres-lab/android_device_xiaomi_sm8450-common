@@ -1,0 +1,16 @@
+//
+// SPDX-FileCopyrightText: Neo
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "neo-iwlan-route",
+    vendor: true,
+    srcs: ["iwlan_route.c"],
+    shared_libs: ["liblog"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    init_rc: ["neo-iwlan-route.rc"],
+}
